@@ -4,7 +4,7 @@ export function renderExhibit1(container: HTMLElement, _state: AppState): void {
   container.innerHTML = `
     <div class="space-y-8">
       <div>
-        <h2 class="text-2xl font-bold text-white mb-2">Five hospitals. One question. Zero data sharing.</h2>
+        <h2 class="text-2xl font-bold text-white mb-2">Five hospitals. One designated result. No central raw-input collector.</h2>
         <p class="text-gray-400 text-sm font-mono">Exhibit 1 of 6 — The Problem</p>
       </div>
 
@@ -20,9 +20,11 @@ export function renderExhibit1(container: HTMLElement, _state: AppState): void {
           There is no one everyone trusts.
         </p>
         <p class="text-gray-300 leading-relaxed">
-          <strong class="text-indigo-400">Multi-Party Computation</strong> solves this. The five hospitals collectively
-          compute the total enrollment. At the end, every party learns the aggregate. Nobody learns
-          any individual hospital's count. No trusted third party required.
+          <strong class="text-indigo-400">Multi-Party Computation</strong> addresses this under explicit assumptions.
+          The five hospitals collectively compute the designated total. In the semi-honest sharing model, a
+          below-threshold coalition learns no additional information beyond its own inputs and shares and the
+          published total. The total itself — combined with outside knowledge — can still imply facts about an input.
+          This one-browser classroom view deliberately shows all inputs so you can audit the arithmetic.
         </p>
       </div>
 
@@ -96,19 +98,20 @@ export function renderExhibit1(container: HTMLElement, _state: AppState): void {
             <line class="svg-mesh" x1="44" y1="68" x2="138" y2="34" stroke-width="1"/>
             <!-- Result in center -->
             <text class="svg-point-label" x="150" y="115" text-anchor="middle" font-size="14" font-weight="bold">Σ = total</text>
-            <text class="svg-text-muted" x="150" y="132" text-anchor="middle" font-size="9">only the sum revealed</text>
+            <text class="svg-text-muted" x="150" y="132" text-anchor="middle" font-size="9">designated output: sum</text>
           </svg>
-          <p class="text-xs text-gray-400 mt-3 text-center">No central server. Only the aggregate is revealed.</p>
+          <p class="text-xs text-gray-400 mt-3 text-center">No central raw-input server. The designated output is the aggregate.</p>
         </div>
       </div>
 
       <div class="bg-indigo-950/30 rounded-xl p-5 border border-indigo-900/40">
         <p class="text-indigo-300 text-sm leading-relaxed">
           <strong class="text-indigo-200">Shamir Secret Sharing makes this possible.</strong>
-          Each hospital splits its secret into shares using a random polynomial. The shares are individually
-          meaningless — they look like random field elements. But they have the additive homomorphism property:
+          Each hospital splits its secret into shares using independently uniform polynomial coefficients. A
+          sub-threshold view has the same likelihood for every eligible secret. The shares also have the additive homomorphism property:
           adding shares from each hospital produces shares of the <em>sum</em> of all secrets.
-          Lagrange interpolation then recovers the total — and only the total.
+          Lagrange interpolation then reconstructs the designated total, not the individual inputs. That protocol
+          boundary does not erase information inherent in the total itself.
           Here's how.
         </p>
       </div>

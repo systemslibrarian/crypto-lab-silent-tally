@@ -70,7 +70,7 @@ export function renderExhibit4(container: HTMLElement, state: AppState): void {
            keyboard (WCAG 2.1.1). role="region" is what makes the tab stop
            announce itself rather than arriving as an unnamed focus target. -->
       <div class="bg-gray-900 rounded-xl p-3 sm:p-5 border border-gray-800 overflow-x-auto -mx-4 sm:mx-0 rounded-none sm:rounded-xl"
-           tabindex="0" role="region" aria-labelledby="matrix-heading">
+           tabindex="0" role="region" aria-labelledby="matrix-heading" data-arrow-scroll>
         <h3 class="text-sm font-semibold text-gray-300 mb-4 px-1" id="matrix-heading">5 × 5 Share Matrix</h3>
         <table class="w-full text-xs font-mono min-w-[500px]" aria-labelledby="matrix-heading">
           <thead>
@@ -99,7 +99,8 @@ export function renderExhibit4(container: HTMLElement, state: AppState): void {
         <p class="text-gray-400 text-sm leading-relaxed">
           <strong class="text-gray-300">Note:</strong> In a real protocol, these transmissions happen over
           authenticated, encrypted channels. Here, the browser simulates all five parties — but the
-          mathematics is identical. Each share individually reveals nothing about the sender's secret.
+          mathematics is identical. With independently uniform polynomial coefficients, one share has the same
+          distribution for every eligible secret and therefore adds no information beyond the observer's prior view.
         </p>
       </div>
     </div>

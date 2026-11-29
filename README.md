@@ -14,12 +14,15 @@ used in the tally. In the protocol, each hospital keeps its input on its own dev
 The protocol is threshold MPC with $t = 3,\ n = 5$ — fewer than three shares
 cannot reconstruct a secret. The privacy guarantee demonstrated here is
 **information-theoretic** for the underlying sharing model: with fewer than $t$
-shares, every possible secret is equally consistent with what an attacker holds.
+shares and independently uniform polynomial coefficients, the observed shares
+have the same likelihood for every eligible candidate secret. They therefore
+leave the attacker's prior distribution unchanged; this is not a claim that the
+prior itself is uniform.
 
 ## When to Use It
 
-- When multiple organizations must publish an aggregate but cannot reveal
-  individual inputs — additive homomorphism computes the sum directly from shares.
+- When multiple organizations must publish a designated aggregate without
+  reconstructing individual inputs — additive homomorphism computes the sum from shares.
 - When you need **threshold trust** rather than a single trusted server —
   reconstruction requires at least $t$ participants to cooperate.
 - For **education or prototyping** that needs concrete Shamir and Lagrange
@@ -35,8 +38,10 @@ The demo walks through six exhibits — from why a central aggregator fails,
 through private input, secret sharing, the share-distribution matrix, and
 homomorphic computation, to a coalition attack. You can edit each hospital's
 enrollment value, step through the protocol with the on-screen buttons or the
-**← / →** arrow keys, and watch the total get reconstructed without any
-individual input ever being revealed.
+**← / →** arrow keys, and watch the designated total get reconstructed without
+the protocol reconstructing an individual input. The classroom view itself shows
+all inputs and intermediates, and the total can imply facts about an input when
+combined with outside knowledge.
 
 ## What Can Go Wrong
 
@@ -56,8 +61,8 @@ individual input ever being revealed.
 ## Real-World Usage
 
 - Privacy-preserving aggregate statistics — combining counts or totals across
-  organizations (clinical trials, salary surveys, ad measurement) without revealing
-  any single party's input.
+  organizations (clinical trials, salary surveys, ad measurement) without the
+  protocol reconstructing a single party's input.
 - Shamir Secret Sharing for key management — splitting master keys, HSM backups,
   and root-of-trust material into $t$-of-$n$ shares.
 - Threshold custody — distributing control of high-value secrets (cryptocurrency
@@ -105,7 +110,8 @@ exceptions fail the run.
 
 ## How the Protocol Works
 
-Each hospital $i$ holds a secret $s_i$ and builds a random polynomial
+Each hospital $i$ holds a secret $s_i$, samples $a_{i,1}$ and $a_{i,2}$
+independently and uniformly from the field, and builds a polynomial of degree at most two
 
 $$f_i(x) = s_i + a_{i,1}x + a_{i,2}x^2 \pmod p, \qquad f_i(0) = s_i$$
 
@@ -121,17 +127,20 @@ $(f_1 + \dots + f_5)(j) = T_j$ and $(f_1 + \dots + f_5)(0) = \sum_i s_i$.
 Exhibit 5 makes this concrete — it lines up the five summed shares at any
 $x = k$ against the summed secrets, so you can *see* that $T_k$ is a share of the
 total rather than take it on faith. Once all five hospitals have shared their
-inputs, any $t = 3$ of those local sums reconstruct the grand total via Lagrange
-interpolation at $x = 0$ — and **nothing else** is ever revealed. A live 3-of-5
+inputs, any $t = 3$ of those local sums reconstruct the designated grand total via
+Lagrange interpolation at $x = 0$ without reconstructing an individual input. A live 3-of-5
 chooser lets you confirm every valid subset yields the same total, while any 2
 leave it undetermined. The threshold covers a hospital that goes offline *after*
 sharing — its shares are already inside the others' local sums — not one that
 never submits a count: an input that was never shared is in no local sum.
 
-With only $t - 1 = 2$ shares, the secret is information-theoretically hidden: for
-*every* candidate $f(0)$ in $\mathrm{GF}(p)$ there is exactly one degree-2
-polynomial through those two points, so all $p = 2^{61}-1$ secrets stay equally
-likely. Exhibit 6 draws a sample of these curves for real.
+With only $t - 1 = 2$ shares, the secret is information-theoretically hidden:
+for *every* candidate $f(0)$ in $\mathrm{GF}(p)$ there is exactly one polynomial
+of degree at most two through those two points. Because the two nonconstant
+coefficients were sampled independently and uniformly, the observed pair has
+the same conditional likelihood under every eligible candidate. The posterior
+therefore equals the prior; candidates are equally probable only when the prior
+was uniform. Exhibit 6 draws a sample of these curves for real.
 
 Because the live shares are ~19-digit elements of $\mathrm{GF}(2^{61}-1)$ that
 plot as meaningless noise on a linear axis, Exhibit 3 illustrates the *shape* of
@@ -170,7 +179,7 @@ The field math lives in two deliberately mirrored places:
 |---|---------|---------------|
 | 1 | The Problem | Why a central aggregator fails, and what MPC offers instead |
 | 2 | Private Input | Each hospital locks in its enrollment count locally |
-| 3 | Secret Sharing | Each secret split via a random degree-2 polynomial over GF(p); a field wrap-around primer and an honest toy-field (p=97) parabola show what a real degree-2 sharing looks like |
+| 3 | Secret Sharing | Each secret split via a polynomial of degree at most two with independently uniform coefficients over GF(p); a field wrap-around primer and an honest toy-field (p=97) parabola illustrate the algebra |
 | 4 | Distribution | The 5×5 share matrix — who sends what to whom |
 | 5 | Computation & Reconstruction | Additive homomorphism made visible (adding shares at x=k *is* evaluating the summed polynomial), plus a 3-of-5 chooser proving every valid subset reconstructs the same total — and 2 cannot |
 | 6 | Coalition Attack | Build a coalition of 1–4 hospitals and Lagrange-interpolate their *actual* shares of a victim's polynomial. Below t = 3 the result is labeled as one candidate among a field of equally consistent secrets (and alternatives are drawn as real polynomials); at t = 3 it reconstructs the victim's count to the digit. |
@@ -189,7 +198,7 @@ npm test                                   # Vitest (pure-TS field reference)
 
 The Rust and TypeScript suites share test vectors — including all $\binom{5}{3}$
 reconstruction subsets, additive homomorphism, edge-case secrets, and a
-constructive proof that two shares reveal nothing.
+constructive proof that two shares add no information about the secret beyond the prior.
 
 Building the WASM core needs the Rust toolchain and `wasm-pack`
 (`cargo install wasm-pack`); run `npm run wasm` to build the Rust core into
@@ -204,8 +213,19 @@ Building the WASM core needs the Rust toolchain and `wasm-pack`
 - The privacy guarantee is **information-theoretic for the sharing model** — but
   this demo simulates all five parties in one browser tab and does **not**
   implement secure channels, authentication, or malicious-party defenses.
+- The model protects against disclosure beyond coalition members' own inputs and
+  shares and the designated aggregate. The aggregate itself can reveal information
+  about an input, especially when other inputs or side information are known.
 - It is an educational artifact. **Do not** use it to protect real data without a
   proper, audited implementation.
+
+## Primary Sources
+
+- [Shamir, “How to Share a Secret” (1979)](https://hdl.handle.net/1721.1/148961) — the $k$-of-$n$ polynomial sharing construction and its sub-threshold secrecy statement.
+- [Ben-Or, Goldwasser and Wigderson, “Completeness Theorems for Non-Cryptographic Fault-Tolerant Distributed Computation” (1988)](https://doi.org/10.1145/62212.62213) — information-theoretic MPC privacy is defined relative to the function value and the corruption model.
+- [Chaum, Crépeau and Damgård, “Multiparty Unconditionally Secure Protocols” (1988)](https://crypto.cs.mcgill.ca/~crepeau/PDFx/ASPUBLISHED/CCD88A.pdf) — explicitly notes that the function output inherently reveals some information and states the channel and honesty assumptions.
+- [Corrigan-Gibbs and Boneh, “Prio” (NSDI 2017)](https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/corrigan-gibbs) — a deployed-style aggregate-statistics model that limits privacy to what can be inferred from the designated aggregate.
+- [WCAG 2.2, Keyboard (2.1.1)](https://www.w3.org/TR/WCAG22/#keyboard) and [Focus Order (2.4.3)](https://www.w3.org/TR/WCAG22/#focus-order) — the keyboard and focus requirements exercised by the matrix and enrollment controls.
 
 ## License
 

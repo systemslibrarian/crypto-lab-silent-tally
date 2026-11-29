@@ -100,10 +100,12 @@ export function renderExhibit3(container: HTMLElement, state: AppState): void {
 
       <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
         <p class="text-gray-300 text-sm leading-relaxed">
-          Each hospital constructs a random degree-2 polynomial <code class="text-indigo-400">f(x) = s + a₁x + a₂x²</code>
-          over GF(p) where p = 2⁶¹ − 1. The secret is <code class="text-indigo-400">f(0) = s</code>.
-          Five shares are evaluated: f(1) through f(5). Any 3 shares reconstruct the polynomial;
-          any 2 reveal <strong class="text-white">nothing</strong> about the secret — information-theoretic security.
+          Each hospital samples a₁ and a₂ independently and uniformly from GF(p), then constructs
+          <code class="text-indigo-400">f(x) = s + a₁x + a₂x²</code> where p = 2⁶¹ − 1. The polynomial has
+          degree <em>at most</em> 2 because a₂ may legitimately be zero. The secret is
+          <code class="text-indigo-400">f(0) = s</code>. Five shares are evaluated: f(1) through f(5).
+          Any 3 shares reconstruct the polynomial; any 2 have the same likelihood for every eligible candidate
+          secret. The shares therefore leave the coalition's prior distribution unchanged.
         </p>
       </div>
 
@@ -118,10 +120,10 @@ export function renderExhibit3(container: HTMLElement, state: AppState): void {
         <p class="font-mono text-sm text-emerald-400 mt-2 text-center">8 + 7 = 15 → 15 − 13 = <strong>2</strong> &nbsp;&nbsp;(mod 13)</p>
         <p class="text-gray-400 text-sm leading-relaxed mt-2">
           The real demo uses <code class="text-indigo-400">p = 2⁶¹ − 1</code> (≈ 2.3 × 10¹⁸), so every share is a
-          near-random 19-digit number on an astronomically large clock. That wrap-around is exactly what makes an
-          individual share <strong class="text-white">leak nothing</strong>: knowing one point tells you where a
-          curve passes through one spot on the clock, but the curve could have wrapped any number of times to get
-          there. Hence the giant, scrambled-looking values in the tables below.
+          near-random 19-digit number on an astronomically large clock. Wrap-around is how field arithmetic is
+          represented, but it is not by itself the privacy proof. Privacy comes from the independently uniform
+          coefficients: for every eligible candidate secret, the observed sub-threshold shares are consistent with
+          exactly the same number of coefficient choices. Hence the giant, scrambled-looking values in the tables below.
         </p>
       </div>
 

@@ -99,6 +99,10 @@ btnNext.addEventListener('click', () => {
 // Keyboard navigation: left/right arrows
 document.addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+  // A focused overflow region owns its arrow keys. In particular, the share
+  // matrix is wider than a phone viewport; changing exhibits here would make
+  // its off-screen columns unreachable to keyboard users.
+  if (e.target instanceof Element && e.target.closest('[data-arrow-scroll]')) return;
   if (e.key === 'ArrowLeft' && state.currentExhibit > 1) {
     state.currentExhibit--;
     render(true);

@@ -14,7 +14,7 @@
     })();
   </script>
   <title>silent-tally — Shamir MPC Clinical Trial Demo</title>
-  <meta name="description" content="Secure MPC in the browser — five hospitals compute combined clinical trial enrollment without revealing individual counts." />
+  <meta name="description" content="Secure MPC in the browser — five hospitals compute a designated combined enrollment total without reconstructing individual counts." />
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
 <style>
@@ -149,11 +149,11 @@
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Silent Tally</h1>
           <p class="cl-hero-sub">Secure MPC · Shamir Secret Sharing · t=3-of-5 threshold</p>
-          <p class="cl-hero-desc">Five hospitals split each private enrollment count into Shamir shares, add the shares locally, and Lagrange-interpolate only the combined trial total — no individual count ever leaves its owner.</p>
+          <p class="cl-hero-desc">Five hospitals split each enrollment count into Shamir shares, add the shares locally, and reconstruct the designated trial total without reconstructing any individual count. This classroom view shows all five inputs so you can audit the arithmetic.</p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">Institutions must pool sensitive data — patient counts, salaries, votes — without a trusted aggregator that could leak or abuse it. Additively-homomorphic secret sharing lets a group learn the sum while every input stays hidden, even if attackers collude below the threshold.</p>
+          <p class="cl-hero-why-text">Institutions must pool sensitive data — patient counts, salaries, votes — without a trusted raw-input aggregator. Under the stated party and channel assumptions, additively-homomorphic secret sharing reveals no additional information beyond each party's own view and the designated sum. The sum and outside knowledge can still imply facts about an input.</p>
         </aside>
       </div>
     </div>

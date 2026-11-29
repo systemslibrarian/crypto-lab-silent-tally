@@ -149,6 +149,11 @@ test('navigation: the walkthrough is gated on locking every input, and ends at e
     await expect(page.locator('#btn-next')).toBeDisabled({ timeout: 1000 }).catch(() => {});
     await expect(page.locator(`[data-lock-id="${locked}"]`)).toBeDisabled();
     await expect(page.locator(`[data-lock-id="${locked}"]`)).toHaveText('✓ Locked In');
+    if (locked < N_PARTIES) {
+      await expect(page.locator(`[data-hospital-id="${locked + 1}"]`)).toBeFocused();
+    } else {
+      await expect(page.locator('#btn-next')).toBeFocused();
+    }
   }
   expect(await textOf(exhibit(page))).toContain('All locked — ready to proceed');
   await expect(page.locator('#btn-next')).toBeEnabled();
@@ -228,7 +233,9 @@ test('exhibit 3: the drawable toy sharing really is f(x) = 8 + 2x + x² over GF(
   await goToExhibit(page, 3);
 
   const body = await textOf(exhibit(page));
-  expect(body).toContain('f(x) = s + a₁x + a₂x² over GF(p)');
+  expect(body).toContain('samples a₁ and a₂ independently and uniformly from GF(p)');
+  expect(body).toContain('f(x) = s + a₁x + a₂x² where p = 2⁶¹ − 1');
+  expect(body).toContain('degree at most 2 because a₂ may legitimately be zero');
   expect(body).toContain('p = 2⁶¹ − 1');
   expect(body).toContain(`Any ${THRESHOLD} shares reconstruct`);
 
@@ -277,6 +284,21 @@ test('exhibit 4: the 5×5 matrix is complete and its diagonal is the self-held s
 
   const body = await textOf(exhibit(page));
   expect(body).toContain('each hospital holds exactly 5 shares');
+});
+
+test('exhibit 4: focused matrix keeps arrow keys for horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 380, height: 800 });
+  await goToExhibit(page, 4);
+
+  const matrixRegion = exhibit(page).locator('[data-arrow-scroll]');
+  await matrixRegion.focus();
+  await expect(matrixRegion).toBeFocused();
+  expect(await matrixRegion.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+
+  const before = await matrixRegion.evaluate((el) => el.scrollLeft);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#progress')).toHaveText('Exhibit 4 of 6');
+  await expect.poll(() => matrixRegion.evaluate((el) => el.scrollLeft)).toBeGreaterThan(before);
 });
 
 // ---------------------------------------------------------------------------

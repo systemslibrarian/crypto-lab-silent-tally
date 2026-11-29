@@ -50,7 +50,7 @@ export function renderExhibit5(container: HTMLElement, state: AppState): void {
   container.innerHTML = `
     <div class="space-y-8">
       <div>
-        <h2 class="text-2xl font-bold text-white mb-2">Local sums computed. Total reconstructed. No secret revealed.</h2>
+        <h2 class="text-2xl font-bold text-white mb-2">Local sums computed. Total reconstructed without reconstructing any input.</h2>
         <p class="text-gray-400 text-sm font-mono">Exhibit 5 of 6 — Computation & Reconstruction</p>
       </div>
 
@@ -139,8 +139,8 @@ export function renderExhibit5(container: HTMLElement, state: AppState): void {
           data — every party genuinely holds those five share values and genuinely computes that sum. The right one is
           the <em>omniscient view</em>: the individual counts s₁ … s₅ exist nowhere in the protocol, are never
           transmitted, and are shown only because you are outside it holding the dealer's notes. The demo prints them
-          so you can check the arithmetic; a participant checking the same identity would see the left column and the
-          final total, and nothing in between.
+          so you can check the arithmetic; a participant checking the same identity would see the left column, the
+          final total and any information inherently implied by that output — not the omniscient input column.
         </p>
 
         <p class="text-xs text-gray-400 leading-relaxed">
@@ -265,9 +265,10 @@ export function renderExhibit5(container: HTMLElement, state: AppState): void {
 
       <div class="bg-gray-900 rounded-xl p-5 border border-gray-800">
         <p class="text-gray-300 text-sm leading-relaxed">
-          <strong class="text-white">No individual hospital's enrollment count was ever transmitted or reconstructed.</strong>
-          Only the aggregate sum was computed — using the additive homomorphism of Shamir secret sharing
-          and Lagrange interpolation. The computation happened <em>inside</em> the secret sharing scheme.
+          <strong class="text-white">The protocol did not transmit or reconstruct an individual enrollment count.</strong>
+          It reconstructed the designated aggregate using Shamir sharing and Lagrange interpolation. The aggregate
+          can still imply an input when enough other information is known, and this classroom browser deliberately
+          displays every input and intermediate so the learner can check the computation.
         </p>
       </div>
     </div>
