@@ -16,13 +16,13 @@
     "deploy": "gh workflow run deploy.yml --repo systemslibrarian/crypto-lab-silent-tally --ref main"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.7.0",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vitest": "^5.0.3"
   }
 }
