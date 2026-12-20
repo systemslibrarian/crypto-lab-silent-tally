@@ -270,6 +270,7 @@ export function renderExhibit6(container: HTMLElement, state: AppState, onStateC
           computational. Fewer than t shares does not mean you lack the computing power to break it. For every
           candidate secret there is a polynomial through the shares you hold, so the shares rule nothing out and
           your posterior belief about the count equals your prior. Quantum computers already exist.
+          Fault tolerance keeps errors in check, but a reliable machine can still be too small or slow to compromise real keys.
           Even at Q-Day, when a machine could compromise deployed public-key systems,
           extra computing power could not reveal information absent from these shares. What it is <em>not</em> is a guarantee about the count itself: the learner was asked in
           Exhibit 2 for an integer in [1, 9,999], and that public constraint is knowledge the coalition already had.
