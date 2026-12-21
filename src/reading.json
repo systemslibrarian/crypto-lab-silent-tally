@@ -1,0 +1,10 @@
+[
+  {
+    "label": "Secret-sharing construction",
+    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": "CL3920",
+    "checkedUtc": "2026-12-21",
+    "note": "The original Shamir construction underlying the threshold-sharing model."
+  }
+]

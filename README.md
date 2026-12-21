@@ -243,3 +243,13 @@ Building the WASM core needs the Rust toolchain and `wasm-pack`
 The workflow retains Rust, WASM, TypeScript, unit, production-build and browser gates.
 A successful request is not evidence of successful publication; inspect the run
 and actual public application separately. Failed requests retain their nonzero status.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Secret-sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original Shamir construction underlying the threshold-sharing model.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
