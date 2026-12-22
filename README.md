@@ -249,6 +249,9 @@ and actual public application separately. Failed requests retain their nonzero s
 <!-- BEGIN GENERATED FURTHER READING -->
 
 - **Secret-sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original Shamir construction underlying the threshold-sharing model.
+- **Information-theoretic MPC foundation.** Michael Ben-Or, Shafi Goldwasser, Avi Wigderson. Completeness theorems for non-cryptographic fault-tolerant distributed computation. STOC 1988, ACM, pp. 1–10, 1988. [doi:10.1145/62212.62213](https://doi.org/10.1145/62212.62213). Seminal information-theoretic MPC construction and security model for computing on shared values. Read its passive and active settings separately: the lab implements linear secure summation, not the paper’s general multiplication protocol or active-security machinery.
+- **Unconditionally secure MPC construction.** David Chaum, Claude Crépeau, Ivan Damgård. Multiparty unconditionally secure protocols. STOC 1988, ACM, pp. 11–19, 1988. [doi:10.1145/62212.62214](https://doi.org/10.1145/62212.62214). Independent original construction of unconditionally secure multiparty computation with private authenticated channels and an honest-majority condition. The lab’s three-of-five sharing privacy threshold does not itself provide those active-protocol guarantees.
+- **Linear sharing and general MPC.** Ronald Cramer, Ivan Damgård, Ueli Maurer. General Secure Multi-party Computation from any Linear Secret-Sharing Scheme. EUROCRYPT 2000, LNCS 1807, pp. 316–334, 2000. [doi:10.1007/3-540-45539-6_22](https://doi.org/10.1007/3-540-45539-6_22). Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler.
 
 <!-- END GENERATED FURTHER READING -->
 

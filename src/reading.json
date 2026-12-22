@@ -6,5 +6,29 @@
     "catalogId": "CL3920",
     "checkedUtc": "2026-12-21",
     "note": "The original Shamir construction underlying the threshold-sharing model."
+  },
+  {
+    "label": "Information-theoretic MPC foundation",
+    "citation": "Michael Ben-Or, Shafi Goldwasser, Avi Wigderson. Completeness theorems for non-cryptographic fault-tolerant distributed computation. STOC 1988, ACM, pp. 1–10, 1988.",
+    "doi": "10.1145/62212.62213",
+    "catalogId": "CL10291",
+    "checkedUtc": "2026-12-22",
+    "note": "Seminal information-theoretic MPC construction and security model for computing on shared values. Read its passive and active settings separately: the lab implements linear secure summation, not the paper’s general multiplication protocol or active-security machinery."
+  },
+  {
+    "label": "Unconditionally secure MPC construction",
+    "citation": "David Chaum, Claude Crépeau, Ivan Damgård. Multiparty unconditionally secure protocols. STOC 1988, ACM, pp. 11–19, 1988.",
+    "doi": "10.1145/62212.62214",
+    "catalogId": "CL11698",
+    "checkedUtc": "2026-12-22",
+    "note": "Independent original construction of unconditionally secure multiparty computation with private authenticated channels and an honest-majority condition. The lab’s three-of-five sharing privacy threshold does not itself provide those active-protocol guarantees."
+  },
+  {
+    "label": "Linear sharing and general MPC",
+    "citation": "Ronald Cramer, Ivan Damgård, Ueli Maurer. General Secure Multi-party Computation from any Linear Secret-Sharing Scheme. EUROCRYPT 2000, LNCS 1807, pp. 316–334, 2000.",
+    "doi": "10.1007/3-540-45539-6_22",
+    "catalogId": "EP2000-0037",
+    "checkedUtc": "2026-12-22",
+    "note": "Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler."
   }
 ]

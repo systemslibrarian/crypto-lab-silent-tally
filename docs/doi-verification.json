@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:16:21.118654+00:00",
+  "checkedUtc": "2026-12-22T04:25:24.668099+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -21,6 +21,109 @@
       "repositorySource": "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf",
       "editionNote": "The DOI identifies the November 1979 CACM article, pages 612–613. The MIT repository provides a separate May 1979 technical memo, MIT-LCS-TM-134, used only to corroborate title and author; no publisher-PDF equivalence inferred.",
       "publisherLandingStatus": "Unavailable through the browsing tool; publisher-deposited Crossref metadata verified."
+    },
+    {
+      "doi": "10.1145/62212.62213",
+      "title": "Completeness theorems for non-cryptographic fault-tolerant distributed computation",
+      "authors": [
+        "Michael Ben-Or",
+        "Shafi Goldwasser",
+        "Avi Wigderson"
+      ],
+      "editors": [],
+      "year": 1988,
+      "publisher": "ACM Press",
+      "citation": "Michael Ben-Or, Shafi Goldwasser, Avi Wigderson. Completeness theorems for non-cryptographic fault-tolerant distributed computation. STOC 1988, ACM, pp. 1–10, 1988.",
+      "officialSource": "https://dl.acm.org/doi/10.1145/62212.62213",
+      "catalogId": "CL10291",
+      "checkedUtc": "2026-12-22T04:25:24.667200+00:00",
+      "crossrefDoi": "10.1145/62212.62213",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/62212.62213",
+      "primaryMetadataSource": "https://cris.huji.ac.il/en/publications/completeness-theorems-for-non-cryptographic-fault-tolerant-distri/",
+      "editionNote": "Crossref omits Shafi Goldwasser. The original published opening-page byline and author-institution publication record list Michael Ben-Or, Shafi Goldwasser and Avi Wigderson; all three are retained.",
+      "catalogRowAtCheck": 33704,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
+    },
+    {
+      "doi": "10.1145/62212.62214",
+      "title": "Multiparty unconditionally secure protocols",
+      "authors": [
+        "David Chaum",
+        "Claude Crépeau",
+        "Ivan Damgård"
+      ],
+      "editors": [],
+      "year": 1988,
+      "publisher": "ACM Press",
+      "citation": "David Chaum, Claude Crépeau, Ivan Damgård. Multiparty unconditionally secure protocols. STOC 1988, ACM, pp. 11–19, 1988.",
+      "officialSource": "https://dl.acm.org/doi/10.1145/62212.62214",
+      "catalogId": "CL11698",
+      "checkedUtc": "2026-12-22T04:25:24.667572+00:00",
+      "crossrefDoi": "10.1145/62212.62214",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/62212.62214",
+      "primaryMetadataSource": "https://crypto.cs.mcgill.ca/~crepeau/PDFx/ASPUBLISHED/CCD88A.pdf",
+      "editionNote": "Uses the full nine-page STOC contribution rather than the distinct one-page CRYPTO abstract with DOI 10.1007/3-540-48184-2_43. Names follow the original opening-page byline.",
+      "catalogRowAtCheck": 35327,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
+    },
+    {
+      "doi": "10.1007/3-540-45539-6_22",
+      "title": "General Secure Multi-party Computation from any Linear Secret-Sharing Scheme",
+      "authors": [
+        "Ronald Cramer",
+        "Ivan Damgård",
+        "Ueli Maurer"
+      ],
+      "editors": [],
+      "year": 2000,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Ronald Cramer, Ivan Damgård, Ueli Maurer. General Secure Multi-party Computation from any Linear Secret-Sharing Scheme. EUROCRYPT 2000, LNCS 1807, pp. 316–334, 2000.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-45539-6_22",
+      "catalogId": "EP2000-0037",
+      "checkedUtc": "2026-12-22T04:25:24.668065+00:00",
+      "crossrefDoi": "10.1007/3-540-45539-6_22",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-45539-6_22",
+      "catalogRowAtCheck": 10497,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T04:25:24.668094+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1145/359168.359176",
+        "catalogId": "CL3920",
+        "catalogRowAtCheck": 4178,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+        "selectionReason": "The original Shamir construction underlying the threshold-sharing model."
+      },
+      {
+        "doi": "10.1145/62212.62213",
+        "catalogId": "CL10291",
+        "catalogRowAtCheck": 33704,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+        "selectionReason": "Seminal information-theoretic MPC construction and security model for computing on shared values. Read its passive and active settings separately: the lab implements linear secure summation, not the paper’s general multiplication protocol or active-security machinery."
+      },
+      {
+        "doi": "10.1145/62212.62214",
+        "catalogId": "CL11698",
+        "catalogRowAtCheck": 35327,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+        "selectionReason": "Independent original construction of unconditionally secure multiparty computation with private authenticated channels and an honest-majority condition. The lab’s three-of-five sharing privacy threshold does not itself provide those active-protocol guarantees."
+      },
+      {
+        "doi": "10.1007/3-540-45539-6_22",
+        "catalogId": "EP2000-0037",
+        "catalogRowAtCheck": 10497,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+        "selectionReason": "Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler."
+      }
+    ]
+  },
+  "enrichmentScope": "Four original catalog-linked DOI readings for Shamir sharing, linear secure summation and the established information-theoretic MPC construction lineage. Bibliography only, with implemented aggregation distinguished from general or active MPC. No cryptanalytic research or scientific acceptance changes."
 }
