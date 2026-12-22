@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config';
 // exercise pure TypeScript, mirroring the Rust core in src/lib.rs.
 export default defineConfig({
   test: {
-    include: ['src-ts/**/*.test.ts'],
+    include: ['src-ts/**/*.test.ts', 'src/**/*.test.ts'],
     environment: 'node',
     coverage: {
       provider: 'v8',

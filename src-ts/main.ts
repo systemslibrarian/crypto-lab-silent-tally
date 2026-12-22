@@ -8,6 +8,7 @@ import { renderExhibit3, computeShares, canAdvanceExhibit3 } from './exhibits/ex
 import { renderExhibit4, canAdvanceExhibit4 } from './exhibits/exhibit4.js';
 import { renderExhibit5, computeLocalSums, canAdvanceExhibit5 } from './exhibits/exhibit5.js';
 import { renderExhibit6, canAdvanceExhibit6 } from './exhibits/exhibit6.js';
+import { mountSilentTallyChallenge } from '../src/student-challenge.js';
 
 const state: AppState = {
   currentExhibit: 1,
@@ -99,6 +100,9 @@ btnNext.addEventListener('click', () => {
 // Keyboard navigation: left/right arrows
 document.addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+  // The Challenge panel's controls own their keys too: an arrow key there must not move the page
+  // to another exhibit while a student works on a program.
+  if (e.target instanceof Element && e.target.closest('#challenge')) return;
   // A focused overflow region owns its arrow keys. In particular, the share
   // matrix is wider than a phone viewport; changing exhibits here would make
   // its off-screen columns unreachable to keyboard users.
@@ -117,6 +121,25 @@ themeToggle.addEventListener('click', () => {
   applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
 });
 
+/**
+ * The Challenge panel stands below the exhibits, so it is mounted after the first exhibit is
+ * drawn: a link to #challenge then scrolls to where the panel really is.
+ */
+function mountChallenge(): void {
+  const challenge = document.getElementById('challenge');
+  if (!challenge) return;
+  mountSilentTallyChallenge(challenge);
+
+  // #challenge itself, and the two names that earlier Challenge links in the catalog used.
+  const openChallengeLinks = (): void => {
+    if (!['#challenge', '#student-adversary', '#attack-challenge'].includes(location.hash)) return;
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openChallengeLinks();
+  window.addEventListener('hashchange', openChallengeLinks);
+}
+
 async function main(): Promise<void> {
   try {
     const initialTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -125,6 +148,7 @@ async function main(): Promise<void> {
     loadingOverlay.style.display = 'none';
     loadingOverlay.setAttribute('aria-hidden', 'true');
     render(false);
+    mountChallenge();
   } catch (err) {
     loadingOverlay.innerHTML = `
       <div class="text-center">

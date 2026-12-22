@@ -1,0 +1,316 @@
+{
+  "recordedAt": "2026-12-22T23:41:11.632Z",
+  "testFile": "src/challenge/coalition-recovery.test.ts",
+  "sourceSha256": "6c727b37b9cb2c4dc44023a3d6fc5d03b8e9ce93f292014e80b24d279b8a9529",
+  "baselineArtifactSha256": "37eb154419432a60d44ea4cacd3695efd2040e6937a8b1379322fe4c5cee936c",
+  "restoredArtifactSha256": "37eb154419432a60d44ea4cacd3695efd2040e6937a8b1379322fe4c5cee936c",
+  "mutations": [
+    {
+      "name": "the threshold is dropped from the win",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "430d2714955e65439451ccc5fb907376e6279338243818a192f05035ff945239",
+      "failedTest": "needs the threshold and the right count, each on its own"
+    },
+    {
+      "name": "the count is dropped from the win",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "49bea81f6bc18590403015f2064f2cdc3507d2085940f56610afa45ba1aa275e",
+      "failedTest": "needs the threshold and the right count, each on its own"
+    },
+    {
+      "name": "two hospitals reach the threshold",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "f62ba6d0626f36e714ce213df87d1eb46663a06d01ad32eb186edaea4dc5fe6c",
+      "failedTest": "needs the threshold and the right count, each on its own"
+    },
+    {
+      "name": "a count one off is right",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "3764c747d92eb1a4f89c1e9d1ddf9cf6201624376ce6b70df6422724bf721cd7",
+      "failedTest": "needs the threshold and the right count, each on its own"
+    },
+    {
+      "name": "the count of any hospital is right",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "4a0da2d5dc8bde0b4b89a78311f648532807f743c28440f55343f1c19b0d8ac3",
+      "failedTest": "needs the threshold and the right count, each on its own"
+    },
+    {
+      "name": "the game forgets who was recruited",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "b6dee38370feb862cc13b8b6b7416acb2203ad9c22a576bc100d5870f2b3c04b",
+      "failedTest": "is won by the worked attack in fresh games and never by the local sums or by an empty coalition"
+    },
+    {
+      "name": "more recruits than the threshold",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "1582a463608146196af0023fa56872332f37fdfd1729ebb83452d007b5346de8",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "the recruit limit is not enforced",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "c4281eeb59905effe0fa6bdaa946df8a2b31a188cc374bb3db7408c5306d4b88",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "more free info calls than the page says",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "44eeec6d08501644261865d17871214c964f593ac38c3e1cefd5c7ba14548a4a",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "the info limit is not enforced",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "d8e6ab3b487dd9a44aa7dccac2d4f58964dad5a592b0b6d31e4b7805134b1f5f",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "counts may be larger than on the page",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "2750008bc5683b559337356e02c4ae749a7cdc54a71fabac3bd2c45066c9d085",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "the victim may join",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "9f62636c558622356f72b8907c465d9d2c0c1893907d4254f0ac95aef48d463d",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "a hospital may join twice",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "2848da68d41d7e9fc4d7d097d04bc5c6916460c8707c9785c734acfea16846f5",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "hospital numbers outside 1 to 5 are not refused",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "4aadf07082719e0bb83c808ed2dbe8c599f0668799d8508662b5744c778faf8b",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "True is a hospital number",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "2fb5abd20b76fb7eec7cf602d31f14a40c12615cf96eaa4b7fbd801ca7d4d98f",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "a fraction is a hospital number",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "765c9d60e17b44a582ed4079f9e38e07d82d34d2581607c79ebb559a55e44270",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "fa6b442a236daee6da5c3024bb17de03ce624d81da587198f7c85f8da0af78ba",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "True is a count",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "d73b618a56522f88b5756c9647cfbda9008788034645803585d1bc4edf96d615",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "text is a count",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "857851f96076c4ad70528be917249d46c9acbbdc830498ae3cf45ff82a014e90",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "a fraction or an unsafe number is a count",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "9418393463e5b4240be230e8f0bb7486809fad3d34f572612ca125106f823148",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "info() names the wrong victim",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "98d4d94fc8825032f2c7c1fac0a748a6e8ce09b3734c1cfcf8bff64df3309581",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "info() gives a wrong prime",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "ee5f15235be1ed033c5d5b348c4b19bec17684725a1f5d161e4f14ea03717dcd",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "info() gives a wrong threshold",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "ed157d5e778f6624ffbb486805676f9142b60e24ac1d9deb044f9804f8c0ecd3",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "info() gives a wrong recruit limit",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "cdcb09e2bf25f7a713feb2cabe5a6f6773df9d9626752e59310af400d179a797",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "info() leaks the counts",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "def5a66c9dc0ad56c08880f95cd0abd8b3709aff2a5be726691950f81bb91d9c",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "a recruit sees the wrong column of the share matrix",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "540851983c0e7ddfc9acfe9a0e861d9e0122c389d5303d67de79845b2809aa83",
+      "failedTest": "reproduces the independent fixture with the lab’s own field code"
+    },
+    {
+      "name": "a recruit sees the victim’s count",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "a21e82eaa0f190b88b36bde554922a7578de70ed330421de5ad1910ffd816c32",
+      "failedTest": "reproduces the independent fixture with the lab’s own field code"
+    },
+    {
+      "name": "the local sum leaves out a hospital",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "9aa76681f03ab947372c39315b5ba063e73aef1d7341d3713fdc789a1f884e4a",
+      "failedTest": "reproduces the independent fixture with the lab’s own field code"
+    },
+    {
+      "name": "no fresh randomness",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "91577696187bb8dfb95fb0ee1aa0acd7dae2196e4c65fbb1a910a25719078cc5",
+      "failedTest": "deals new counts, a new victim and new polynomials with the lab’s Rust code in every game"
+    },
+    {
+      "name": "every game has the same counts",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "82ee8e4a2691bbece80196249c414cc014348220eef264c405545be78a87fbfb",
+      "failedTest": "deals new counts, a new victim and new polynomials with the lab’s Rust code in every game"
+    },
+    {
+      "name": "counts come from a small range",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "2f5c3f9c70330177e342795bd51b0f60248eec286ba4e0f61b856f9f4c324f59",
+      "failedTest": "deals new counts, a new victim and new polynomials with the lab’s Rust code in every game"
+    },
+    {
+      "name": "the victim is always Hospital 1",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "613a2105854a7c6d9164f72794d70b78dc4f02bea543b4e2b390db917baed80f",
+      "failedTest": "deals new counts, a new victim and new polynomials with the lab’s Rust code in every game"
+    },
+    {
+      "name": "Hospital 5 is never the victim",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "490fea541bc51b4219af8a7b8d4df2ce5e4667fb78a0825f0aa9d31d9019d597",
+      "failedTest": "deals new counts, a new victim and new polynomials with the lab’s Rust code in every game"
+    },
+    {
+      "name": "the polynomials are constant",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "5581a1fe64c1f332c76220e6b3c2eb49d694216eb36852bad4873ed8729cca09",
+      "failedTest": "deals new counts, a new victim and new polynomials with the lab’s Rust code in every game"
+    },
+    {
+      "name": "the reported coefficients are not the ones used",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "365a2c6d5556d21ca9242ca3a4b0981284d8bd7f1568a4eaeb19f271e8874e27",
+      "failedTest": "deals new counts, a new victim and new polynomials with the lab’s Rust code in every game"
+    },
+    {
+      "name": "info() draws on the recruit budget",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "88a1a4c38b2bbf0a588c7b5d128a40d8c7bb0347720dec8d9dbbe3da31654158",
+      "failedTest": "is won by the worked attack in fresh games and never by the local sums or by an empty coalition"
+    },
+    {
+      "name": "recruit() is free",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "406e06be97f2f1d6e55e2c4d0ed8633f4ecba4549ae3299ee40eb4139e103566",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "the game does not keep the coalition",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "9f81e8218947cbb51557de8b9f026ad24798d7d02a66992bcf2a2af340c7ef63",
+      "failedTest": "is won by the worked attack in fresh games and never by the local sums or by an empty coalition"
+    },
+    {
+      "name": "Hospital 0 exists",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "cb5934c2875328f0b15fdf8a1600bceb2d7ead1f6db2da4606db0c7451479a44",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "info(None) is refused",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "e3cc8b3146b3b90df05b643ba746059f02fb8f29780aca604e178480dabb2b85",
+      "failedTest": "pins the limits, the count range and what info() discloses"
+    },
+    {
+      "name": "info() with an empty list is refused",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "ae978211563c0d88963798a05312528b2618ec35190b65264b9a38e43d059080",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or too many calls"
+    },
+    {
+      "name": "a recruit names the wrong hospital",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "baa8d081b68a982c0778ed5ccaffd0293a52b9abbc34792c513b1cc9979a9963",
+      "failedTest": "reproduces the independent fixture with the lab’s own field code"
+    },
+    {
+      "name": "the threshold is not explained first",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "119f9b3a0766276024c38235a4425b6c8ecac43d7d5e5ae76a3108de9182fc91",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a right number below the threshold is not called a guess",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "4582bf0bebed4eb866e221d5343b3e567b8b97baefd811480ed1feb7adb9d39c",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "another hospital’s count is not named",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "44f6d3b9fd7dd895e96fb11fce7cee9b9461f6a0ccb9bacc5e45dafe760b4fc7",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "9,999 is not a possible count",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "b14d780faf8b29489d932b437ac21dc9ef01a79c6ada9942672ddc173d09b3a8",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the trial total is not named",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "982e06ff4522ccd6280f200b68bb40d645fed1eea70e715fafc881819bdefde2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a member’s own count is not named",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "118a7d1131af9d6f848d11b234fed9e0c9ab63a230f6837c6ca3808601955fd3",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an impossible count is not named",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "5c74c165d9b135c2d7c6245fa069c165af15c4f7cec1080d0cfeff86e4a4ad37",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record loses the coalition",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "40fa9ab245ba97d3534423f5196a852954f135367512e1ba7dff6674d4e177f9",
+      "failedTest": "records the coalition and both parts of the win rule after the game"
+    },
+    {
+      "name": "the record says the threshold was reached",
+      "file": "src/challenge/coalition-recovery.ts",
+      "artifactSha256": "9d6d9fda84dd33b2a5f79196446ef25aeaa912b67a3b8b68559a0c13cf94c229",
+      "failedTest": "records the coalition and both parts of the win rule after the game"
+    }
+  ],
+  "allKilled": true
+}

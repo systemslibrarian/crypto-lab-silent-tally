@@ -8,8 +8,9 @@ import { boot, driveAllStates, expectBaselineNotStale, NARROW } from './gate';
  * real validation-error messages on Exhibit 2, a partial lock, every
  * homomorphism party column and all four reconstruction-chooser panels on
  * Exhibit 5, and Exhibit 6's coalition grown from none through past the
- * threshold so both verdicts are scanned. Each in both themes at desktop and
- * phone width.
+ * threshold so both verdicts are scanned, and then the Challenge panel with a
+ * finished run and with a run that stopped on an error. Each in both themes at
+ * desktop and phone width.
  *
  * See `gate.ts` for why nothing is injected into the page, why each scan
  * asserts its content first, and why `violations` is not the whole oracle.

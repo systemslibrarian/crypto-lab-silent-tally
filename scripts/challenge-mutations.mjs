@@ -1,0 +1,190 @@
+/**
+ * One deliberate mistake per entry, in the code that decides who wins the Challenge.
+ * check-challenge-mutations.mjs applies them one at a time and requires the named test to fail.
+ */
+export const sourceFile = 'src/challenge/coalition-recovery.ts';
+export const testFile = 'src/challenge/coalition-recovery.test.ts';
+
+const contract = 'pins the limits, the count range and what info() discloses';
+const fixture = 'reproduces the independent fixture with the lab’s own field code';
+const fresh = 'is won by the worked attack in fresh games and never by the local sums or by an empty coalition';
+const newGame = 'deals new counts, a new victim and new polynomials with the lab’s Rust code in every game';
+const conditions = 'needs the threshold and the right count, each on its own';
+const words = 'names the first thing that went wrong in plain words';
+const errors = 'stops the game on a wrong return type, a wrong argument or too many calls';
+const record = 'records the coalition and both parts of the win rule after the game';
+
+const WIN = 'return { coalition: [...coalition], thresholdReached, countRight, won: thresholdReached && countRight };';
+
+export const mutations = [
+  // The two parts of the win rule, each removed or loosened on its own.
+  { name: 'the threshold is dropped from the win', owner: conditions,
+    before: WIN,
+    after: 'return { coalition: [...coalition], thresholdReached, countRight, won: countRight };' },
+  { name: 'the count is dropped from the win', owner: conditions,
+    before: WIN,
+    after: 'return { coalition: [...coalition], thresholdReached, countRight, won: thresholdReached };' },
+  { name: 'two hospitals reach the threshold', owner: conditions,
+    before: 'const thresholdReached = coalition.length >= THRESHOLD;',
+    after: 'const thresholdReached = coalition.length >= THRESHOLD - 1;' },
+  { name: 'a count one off is right', owner: conditions,
+    before: 'const countRight = answer === sharing.counts[sharing.victim - 1];',
+    after: 'const countRight = Math.abs(answer - sharing.counts[sharing.victim - 1]!) <= 1;' },
+  { name: 'the count of any hospital is right', owner: conditions,
+    before: 'const countRight = answer === sharing.counts[sharing.victim - 1];',
+    after: 'const countRight = sharing.counts.includes(answer);' },
+  { name: 'the game forgets who was recruited', owner: fresh,
+    before: 'const result = evaluateRecovery(answer, sharing, coalition);',
+    after: 'const result = evaluateRecovery(answer, sharing, [1, 2, 3]);' },
+
+  // The limits.
+  { name: 'more recruits than the threshold', owner: contract,
+    before: 'export const RECRUIT_LIMIT = 3;',
+    after: 'export const RECRUIT_LIMIT = 4;' },
+  { name: 'the recruit limit is not enforced', owner: errors,
+    before: 'budget: RECRUIT_LIMIT,',
+    after: 'budget: RECRUIT_LIMIT + 1,' },
+  { name: 'more free info calls than the page says', owner: contract,
+    before: 'export const INFO_LIMIT = 8;',
+    after: 'export const INFO_LIMIT = 9;' },
+  { name: 'the info limit is not enforced', owner: errors,
+    before: 'publicLimit: INFO_LIMIT,',
+    after: 'publicLimit: INFO_LIMIT + 1,' },
+  { name: 'counts may be larger than on the page', owner: contract,
+    before: 'export const COUNT_MAX = 9999;',
+    after: 'export const COUNT_MAX = 99999;' },
+
+  // The rules of the coalition.
+  { name: 'the victim may join', owner: errors,
+    before: 'if (hospital === sharing.victim) {',
+    after: 'if (false && hospital === sharing.victim) {' },
+  { name: 'a hospital may join twice', owner: errors,
+    before: 'if (coalition.includes(hospital)) {',
+    after: 'if (false && coalition.includes(hospital)) {' },
+  { name: 'hospital numbers outside 1 to 5 are not refused', owner: errors,
+    before: 'if (argument < 1 || argument > HOSPITALS) {',
+    after: 'if (false) {' },
+  { name: 'True is a hospital number', owner: errors,
+    before: "if (typeof argument !== 'number' || !Number.isInteger(argument)) {",
+    after: "if (typeof argument === 'boolean') argument = Number(argument);\n  if (typeof argument !== 'number' || !Number.isInteger(argument)) {" },
+  { name: 'a fraction is a hospital number', owner: errors,
+    before: "if (typeof argument !== 'number' || !Number.isInteger(argument)) {",
+    after: "if (typeof argument !== 'number' || Number.isNaN(argument)) {" },
+  { name: 'info() accepts an argument', owner: errors,
+    before: 'if (!isEmpty(argument)) throw',
+    after: 'if (false && !isEmpty(argument)) throw' },
+
+  // The answer must be one whole number.
+  { name: 'True is a count', owner: errors,
+    before: "if (typeof raw === 'boolean') {",
+    after: "if (typeof raw === 'boolean') return Number(raw);\n  if (false) {" },
+  { name: 'text is a count', owner: errors,
+    before: "if (typeof raw === 'string') {",
+    after: "if (typeof raw === 'string') return Number(raw);\n  if (false) {" },
+  { name: 'a fraction or an unsafe number is a count', owner: errors,
+    before: "if (typeof raw !== 'number' || !Number.isSafeInteger(raw)) {",
+    after: "if (typeof raw !== 'number' || !Number.isFinite(raw)) {" },
+
+  // What info() discloses.
+  { name: 'info() names the wrong victim', owner: contract,
+    before: 'victim: sharing.victim,\n    hospitals: HOSPITALS,',
+    after: 'victim: 1 + (sharing.victim % HOSPITALS),\n    hospitals: HOSPITALS,' },
+  { name: 'info() gives a wrong prime', owner: contract,
+    before: 'prime: P.toString(),',
+    after: 'prime: (P - 2n).toString(),' },
+  { name: 'info() gives a wrong threshold', owner: contract,
+    before: 'threshold: THRESHOLD,\n    recruit_limit: RECRUIT_LIMIT,',
+    after: 'threshold: THRESHOLD - 1,\n    recruit_limit: RECRUIT_LIMIT,' },
+  { name: 'info() gives a wrong recruit limit', owner: contract,
+    before: 'recruit_limit: RECRUIT_LIMIT,',
+    after: 'recruit_limit: HOSPITALS,' },
+  { name: 'info() leaks the counts', owner: contract,
+    before: 'prime: P.toString(),',
+    after: 'prime: P.toString(),\n    counts: [...sharing.counts],' },
+
+  // What a recruited hospital discloses.
+  { name: 'a recruit sees the wrong column of the share matrix', owner: fixture,
+    before: 'received: sharing.shares.map((row) => row[hospital - 1]!.toString()),',
+    after: 'received: sharing.shares.map((row) => row[hospital % HOSPITALS]!.toString()),' },
+  { name: 'a recruit sees the victim’s count', owner: fixture,
+    before: 'count: sharing.counts[hospital - 1]!,',
+    after: 'count: sharing.counts[sharing.victim - 1]!,' },
+  { name: 'the local sum leaves out a hospital', owner: fixture,
+    before: 'return sharing.shares.reduce((sum, row) => add(sum, row[hospital - 1]!), 0n);',
+    after: 'return sharing.shares.slice(1).reduce((sum, row) => add(sum, row[hospital - 1]!), 0n);' },
+
+  // Fresh values in every game.
+  { name: 'no fresh randomness', owner: newGame,
+    before: 'globalThis.crypto.getRandomValues(word);',
+    after: '' },
+  { name: 'every game has the same counts', owner: newGame,
+    before: 'const counts = Array.from({ length: HOSPITALS }, () => randomCount());',
+    after: 'const counts = Array.from({ length: HOSPITALS }, () => 1247);' },
+  { name: 'counts come from a small range', owner: newGame,
+    before: 'return COUNT_MIN + randomBelow(COUNT_MAX - COUNT_MIN + 1);',
+    after: 'return COUNT_MIN + randomBelow(999);' },
+  { name: 'the victim is always Hospital 1', owner: newGame,
+    before: 'return { counts, victim: randomVictim(), coefficients, shares };',
+    after: 'return { counts, victim: 1, coefficients, shares };' },
+  { name: 'Hospital 5 is never the victim', owner: newGame,
+    before: 'return 1 + randomBelow(HOSPITALS);',
+    after: 'return 1 + randomBelow(HOSPITALS - 1);' },
+  { name: 'the polynomials are constant', owner: newGame,
+    before: 'shares.push(Array.from(dealt.slice(THRESHOLD - 1)));',
+    after: 'shares.push(Array.from({ length: HOSPITALS }, () => BigInt(count)));' },
+  { name: 'the reported coefficients are not the ones used', owner: newGame,
+    before: 'coefficients.push(Array.from(dealt.slice(0, THRESHOLD - 1)));',
+    after: 'coefficients.push([0n, 0n]);' },
+
+  // Which calls are counted, and that the game keeps the coalition.
+  { name: 'info() draws on the recruit budget', owner: fresh,
+    before: 'counted: false,',
+    after: 'counted: true,' },
+  { name: 'recruit() is free', owner: errors,
+    before: 'counted: true,',
+    after: 'counted: false,' },
+  { name: 'the game does not keep the coalition', owner: fresh,
+    before: 'coalition.push(hospital);',
+    after: '' },
+  { name: 'Hospital 0 exists', owner: errors,
+    before: 'argument < 1 ||',
+    after: 'argument < 0 ||' },
+  { name: 'info(None) is refused', owner: contract,
+    before: 'argument === null || argument === undefined ||',
+    after: 'argument === undefined ||' },
+  { name: 'info() with an empty list is refused', owner: errors,
+    before: '(Array.isArray(argument) && argument.length === 0)',
+    after: 'false' },
+  { name: 'a recruit names the wrong hospital', owner: fixture,
+    before: '    hospital,\n    count:',
+    after: '    hospital: sharing.victim,\n    count:' },
+
+  // The explanations and the record.
+  { name: 'the threshold is not explained first', owner: words,
+    before: 'if (!result.thresholdReached) {',
+    after: 'if (false) {' },
+  { name: 'a right number below the threshold is not called a guess', owner: words,
+    before: '${result.countRight ?',
+    after: '${!result.countRight ?' },
+  { name: 'another hospital’s count is not named', owner: words,
+    before: 'if (other > 0) {',
+    after: 'if (false) {' },
+  { name: '9,999 is not a possible count', owner: words,
+    before: 'answer > COUNT_MAX',
+    after: 'answer >= COUNT_MAX' },
+  { name: 'the trial total is not named', owner: words,
+    before: 'if (answer === total) {',
+    after: 'if (false) {' },
+  { name: 'a member’s own count is not named', owner: words,
+    before: 'if (other > 0 && result.coalition.includes(other)) {',
+    after: 'if (false) {' },
+  { name: 'an impossible count is not named', owner: words,
+    before: 'if (answer < COUNT_MIN || answer > COUNT_MAX) {',
+    after: 'if (false) {' },
+  { name: 'the record loses the coalition', owner: record,
+    before: 'coalition: [...result.coalition],',
+    after: 'coalition: [],' },
+  { name: 'the record says the threshold was reached', owner: record,
+    before: 'threshold_reached: result.thresholdReached,',
+    after: 'threshold_reached: true,' },
+];

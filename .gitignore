@@ -10,3 +10,4 @@ playwright-report/
 *.swo
 .DS_Store
 chat.md
+__pycache__/

@@ -19,6 +19,11 @@ have the same likelihood for every eligible candidate secret. They therefore
 leave the attacker's prior distribution unchanged; this is not a claim that the
 prior itself is uniform.
 
+Below the exhibits, a Python **Challenge** lets you write the coalition attack of
+Exhibit 6 yourself: your program recruits three hospitals, puts their shares of a
+victim's polynomial together and returns the victim's count, and the page measures
+how often it wins over fresh games.
+
 ## When to Use It
 
 - When multiple organizations must publish a designated aggregate without
@@ -77,7 +82,7 @@ git clone https://github.com/systemslibrarian/crypto-lab-silent-tally
 cd crypto-lab-silent-tally
 npm install
 npm run dev
-npm test           # GF(p) / Shamir unit tests
+npm test           # Python kit tests, then GF(p) / Shamir and Challenge unit tests
 npm run test:e2e   # Playwright: functional claims + WCAG 2.1 AA gate
 ```
 
@@ -183,6 +188,44 @@ The field math lives in two deliberately mirrored places:
 | 4 | Distribution | The 5×5 share matrix — who sends what to whom |
 | 5 | Computation & Reconstruction | Additive homomorphism made visible (adding shares at x=k *is* evaluating the summed polynomial), plus a 3-of-5 chooser proving every valid subset reconstructs the same total — and 2 cannot |
 | 6 | Coalition Attack | Build a coalition of 1–4 hospitals and Lagrange-interpolate their *actual* shares of a victim's polynomial. Below t = 3 the result is labeled as one candidate among a field of equally consistent secrets (and alternatives are drawn as real polynomials); at t = 3 it reconstructs the victim's count to the digit. |
+| — | Challenge | Write the coalition attack yourself in Python and measure it over fresh games (see below). |
+
+## Challenge: recover a count with a coalition
+
+The panel below the exhibits runs your Python in the page (Pyodide). Every game invents
+five enrollment counts from 1 to 9,999 for Hospital 1 to Hospital 5 (no names), picks one
+of them as the victim, and shares every count with the lab's own `generate_shares` from the
+Rust core: threshold 3 of 5 over GF(2^61 − 1), new random coefficients in every game.
+
+- **Your program receives** `oracle.info()` (free, at most 8 calls): the victim's number,
+  `hospitals` = 5, `threshold` = 3, `recruit_limit` = 3 and the prime as a string of digits.
+  `oracle.recruit(h)` (at most 3 calls) adds Hospital h to the coalition and returns what
+  Hospital h received: its own `count`, `received` (the 5 shares sent to it, as strings of digits;
+  `received[i - 1]` came from Hospital i) and its `local_sum`. The victim never joins, and a
+  hospital joins only once. A broken rule ends the game as an error, never as a win.
+- **It returns** `def recover(oracle) -> int:` the victim's count as a whole number.
+- **It wins** when the coalition has at least 3 hospitals *and* the number is the victim's
+  count. Each part is judged and explained on its own. A right number from fewer than 3
+  hospitals is a guess, because every count fits fewer than 3 shares equally well, so it
+  does not count.
+- **Predicted results:** the worked answer (three hospitals other than the victim, Lagrange
+  interpolation of their shares of the victim's polynomial at x = 0) wins 100% of games.
+  The starter recruits nobody and returns 0, so it wins none. The control interpolates the
+  local sums instead, gets the trial total and wins none. A coalition of two can never win.
+  A program without the idea wins at most about 1 game in 5,000 (19,997 / 9,999²).
+- **Source:** the interpolation is `derive_interpolating_value` and
+  `polynomial_interpolate_constant` of [RFC 9591](https://datatracker.ietf.org/doc/html/rfc9591), Section 4.2 and Appendix C.1.1; the sharing
+  is `secret_share_shard` of Appendix C.1. The threshold rule is the one in Shamir's
+  [How to share a secret](https://doi.org/10.1145/359168.359176) (1979).
+- **Take-home kit:** the page offers `silent-tally-python-kit.zip`, the `python/` folder of
+  this repository. It plays the same game with the standard library only (Python 3.10 or
+  newer): `python3 run_game.py starters/coalition.py`. It holds the starter, the worked
+  answer, `oracle.py`, `run_game.py`, a fixture computed by a separate script with exact
+  rational interpolation, and its own tests.
+
+The game is `src/challenge/coalition-recovery.ts` with its tests next to it, the panel is
+`src/student-challenge.ts`, and `scripts/challenge-mutations.mjs` lists 51 deliberate
+mistakes that the tests must catch (`npm run test:challenge-mutations`).
 
 ## Testing
 
@@ -193,7 +236,7 @@ cargo fmt --check                          # Rust formatting
 cargo clippy --all-targets -- -D warnings  # Rust lints
 cargo test                                 # Rust core (field, Shamir, Lagrange)
 npx tsc --noEmit                           # TypeScript typecheck
-npm test                                   # Vitest (pure-TS field reference)
+npm test                                   # Python kit, then Vitest (field reference and Challenge)
 ```
 
 The Rust and TypeScript suites share test vectors — including all $\binom{5}{3}$
@@ -203,6 +246,17 @@ constructive proof that two shares add no information about the secret beyond th
 Building the WASM core needs the Rust toolchain and `wasm-pack`
 (`cargo install wasm-pack`); run `npm run wasm` to build the Rust core into
 `pkg/` after Rust changes. No environment variables are required.
+
+## Build & Verify
+
+```bash
+npm run wasm                       # build the Rust core into pkg/; the build and the unit tests need it
+npx tsc --noEmit                   # TypeScript typecheck
+npm test                           # Python kit: 10 tests; Vitest: 29 tests in 3 files; publish request: 3 tests
+cargo test                         # Rust core: 20 tests
+npm run test:e2e                   # Playwright: 30 tests in 3 files (claims, WCAG gate, Challenge)
+npm run test:challenge-mutations   # 51 deliberate mistakes in the Challenge game, all must be caught
+```
 
 ## Security Notes
 
