@@ -25,6 +25,8 @@ const btnPrev = document.getElementById('btn-prev') as HTMLButtonElement;
 const btnNext = document.getElementById('btn-next') as HTMLButtonElement;
 const loadingOverlay = document.getElementById('loading-overlay')!;
 const themeToggle = document.getElementById('theme-toggle') as HTMLButtonElement;
+/** The exhibit strip: one button per exhibit, numbered, above the exhibits. */
+const stripItems = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-strip-exhibit]'));
 
 function applyTheme(theme: 'dark' | 'light'): void {
   document.documentElement.setAttribute('data-theme', theme);
@@ -33,8 +35,8 @@ function applyTheme(theme: 'dark' | 'light'): void {
   themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 }
 
-function canAdvance(): boolean {
-  switch (state.currentExhibit) {
+function canLeave(exhibit: number): boolean {
+  switch (exhibit) {
     case 1: return canAdvanceExhibit1();
     case 2: return canAdvanceExhibit2(state);
     case 3: return canAdvanceExhibit3();
@@ -45,10 +47,37 @@ function canAdvance(): boolean {
   }
 }
 
+function canAdvance(): boolean {
+  return canLeave(state.currentExhibit);
+}
+
+/** The strip obeys the same gate as Next: an exhibit opens only once every exhibit before it can be left. */
+function canReach(exhibit: number): boolean {
+  for (let earlier = 1; earlier < exhibit; earlier++) {
+    if (!canLeave(earlier)) return false;
+  }
+  return true;
+}
+
+function revealExhibit(): void {
+  exhibitContainer.focus();
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  exhibitContainer.scrollIntoView({
+    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    block: 'start',
+  });
+}
+
 function render(focusExhibit = false): void {
   progressEl.textContent = `Exhibit ${state.currentExhibit} of 6`;
   btnPrev.disabled = state.currentExhibit === 1;
   btnNext.disabled = state.currentExhibit === 6 || !canAdvance();
+  for (const item of stripItems) {
+    const exhibit = Number(item.dataset.stripExhibit);
+    item.disabled = !canReach(exhibit);
+    if (exhibit === state.currentExhibit) item.setAttribute('aria-current', 'true');
+    else item.removeAttribute('aria-current');
+  }
 
   switch (state.currentExhibit) {
     case 1:
@@ -73,14 +102,7 @@ function render(focusExhibit = false): void {
       break;
   }
 
-  if (focusExhibit) {
-    exhibitContainer.focus();
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    exhibitContainer.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      block: 'start',
-    });
-  }
+  if (focusExhibit) revealExhibit();
 }
 
 btnPrev.addEventListener('click', () => {
@@ -96,6 +118,22 @@ btnNext.addEventListener('click', () => {
     render(true);
   }
 });
+
+for (const item of stripItems) {
+  item.addEventListener('click', () => {
+    const exhibit = Number(item.dataset.stripExhibit);
+    if (!canReach(exhibit)) return;
+    if (exhibit === state.currentExhibit) {
+      revealExhibit();
+      return;
+    }
+    // A jump skips the exhibits in between. Exhibit 3 draws the shares that Exhibits 4 to 6 show,
+    // so draw them now if the walk has not reached Exhibit 3 yet (once drawn, they are kept).
+    if (exhibit >= 3) computeShares(state);
+    state.currentExhibit = exhibit;
+    render(true);
+  });
+}
 
 // Keyboard navigation: left/right arrows
 document.addEventListener('keydown', (e) => {

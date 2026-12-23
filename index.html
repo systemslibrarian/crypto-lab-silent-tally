@@ -138,47 +138,6 @@
     Skip to main content
   </a>
 
-  <!-- Header -->
-  <header class="border-b border-gray-800 px-4 sm:px-6 py-4">
-    <div class="max-w-5xl mx-auto">
-      <div class="flex items-start justify-end gap-2 sm:gap-3">
-        <div id="progress" class="text-xs sm:text-sm text-gray-400 font-mono" aria-live="polite" aria-atomic="true"></div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">🌙</button>
-      </div>
-      <div class="cl-hero">
-        <div class="cl-hero-main">
-          <h1 class="cl-hero-title">Silent Tally</h1>
-          <p class="cl-hero-sub">Secure MPC · Shamir Secret Sharing · t=3-of-5 threshold</p>
-          <p class="cl-hero-desc">Five hospitals split each enrollment count into Shamir shares, add the shares locally, and reconstruct the designated trial total without reconstructing any individual count. This classroom view shows all five inputs so you can audit the arithmetic.</p>
-        </div>
-        <aside class="cl-hero-why" aria-label="Why it matters">
-          <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">Institutions must pool sensitive data — patient counts, salaries, votes — without a trusted raw-input aggregator. Under the stated party and channel assumptions, additively-homomorphic secret sharing reveals no additional information beyond each party's own view and the designated sum. The sum and outside knowledge can still imply facts about an input.</p>
-        </aside>
-      </div>
-      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
-    </div>
-  </header>
-
-  <!-- Main exhibit area -->
-  <main class="flex-1 px-4 sm:px-6 py-6 sm:py-8" role="main" id="main-content" tabindex="-1">
-    <div id="exhibit-container" class="max-w-5xl mx-auto" tabindex="-1"></div>
-  </main>
-
-  <!-- Navigation -->
-  <nav class="border-t border-gray-800 px-4 sm:px-6 py-4" role="navigation" aria-label="Exhibit navigation">
-    <div class="max-w-5xl mx-auto flex items-center justify-between">
-      <button id="btn-prev" aria-label="Previous exhibit"
-        class="px-5 py-3 sm:py-2 rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-950 disabled:opacity-30 disabled:cursor-not-allowed transition-colors font-medium min-h-[44px]">
-        ← Previous
-      </button>
-      <button id="btn-next" aria-label="Next exhibit"
-        class="px-5 py-3 sm:py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-950 disabled:opacity-30 disabled:cursor-not-allowed transition-colors font-medium min-h-[44px]">
-        Next →
-      </button>
-    </div>
-  </nav>
-
   <!-- Loading overlay -->
   <div id="loading-overlay" class="fixed inset-0 bg-gray-950 flex items-center justify-center z-50" role="status" aria-live="assertive" aria-label="Loading">
     <div class="text-center">
@@ -187,8 +146,56 @@
     </div>
   </div>
 
-  <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-  <!-- BEGIN GENERATED FURTHER READING -->
+  <!-- The page column: hero, Challenge callout, exhibit strip, exhibits and Challenge, Further reading, Related demos, footer -->
+  <div class="page-column">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">🌙</button>
+    <div class="cl-hero">
+      <div class="cl-hero-main">
+        <h1 class="cl-hero-title">Silent Tally</h1>
+        <p class="cl-hero-sub">Secure MPC · Shamir Secret Sharing · t=3-of-5 threshold</p>
+        <p class="cl-hero-desc">Five hospitals split each enrollment count into Shamir shares, add the shares locally, and reconstruct the designated trial total without reconstructing any individual count. This classroom view shows all five inputs so you can audit the arithmetic.</p>
+      </div>
+      <aside class="cl-hero-why" aria-label="Why it matters">
+        <span class="cl-hero-why-label">WHY IT MATTERS</span>
+        <p class="cl-hero-why-text">Institutions must pool sensitive data — patient counts, salaries, votes — without a trusted raw-input aggregator. Under the stated party and channel assumptions, additively-homomorphic secret sharing reveals no additional information beyond each party's own view and the designated sum. The sum and outside knowledge can still imply facts about an input.</p>
+      </aside>
+    </div>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><button type="button" class="exhibit-strip-item" data-strip-exhibit="1" aria-controls="exhibit-container"><span class="exhibit-strip-num" aria-hidden="true">01</span> The Problem</button></li>
+        <li><button type="button" class="exhibit-strip-item" data-strip-exhibit="2" aria-controls="exhibit-container"><span class="exhibit-strip-num" aria-hidden="true">02</span> Private Input</button></li>
+        <li><button type="button" class="exhibit-strip-item" data-strip-exhibit="3" aria-controls="exhibit-container"><span class="exhibit-strip-num" aria-hidden="true">03</span> Secret Sharing</button></li>
+        <li><button type="button" class="exhibit-strip-item" data-strip-exhibit="4" aria-controls="exhibit-container"><span class="exhibit-strip-num" aria-hidden="true">04</span> Share Distribution</button></li>
+        <li><button type="button" class="exhibit-strip-item" data-strip-exhibit="5" aria-controls="exhibit-container"><span class="exhibit-strip-num" aria-hidden="true">05</span> Computation &amp; Reconstruction</button></li>
+        <li><button type="button" class="exhibit-strip-item" data-strip-exhibit="6" aria-controls="exhibit-container"><span class="exhibit-strip-num" aria-hidden="true">06</span> Coalition Attack</button></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+      </ol>
+    </nav>
+
+    <main class="pt-2" role="main" id="main-content" tabindex="-1">
+      <div id="exhibit-container" tabindex="-1"></div>
+
+      <!-- Navigation -->
+      <nav class="exhibit-pager border-t border-gray-800 mt-8 py-4" role="navigation" aria-label="Exhibit navigation">
+        <div class="flex items-center justify-between gap-3">
+          <button id="btn-prev" aria-label="Previous exhibit"
+            class="px-5 py-3 sm:py-2 rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-950 disabled:opacity-30 disabled:cursor-not-allowed transition-colors font-medium min-h-[44px]">
+            ← Previous
+          </button>
+          <div id="progress" class="text-xs sm:text-sm text-gray-400 font-mono text-center" aria-live="polite" aria-atomic="true"></div>
+          <button id="btn-next" aria-label="Next exhibit"
+            class="px-5 py-3 sm:py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-950 disabled:opacity-30 disabled:cursor-not-allowed transition-colors font-medium min-h-[44px]">
+            Next →
+          </button>
+        </div>
+      </nav>
+
+      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+    </main>
+
+    <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
@@ -207,7 +214,7 @@
 
 <!-- END GENERATED FURTHER READING -->
 
-<!-- BEGIN GENERATED RELATED DEMOS -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
 
 <nav class="related-demos" aria-labelledby="related-demos-title">
     <h2 id="related-demos-title">Related demos</h2>
@@ -222,16 +229,10 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; opacity: 0.7; margin-top: 2rem;">
-    <div style="margin-bottom: 0.5rem;">Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">shamir-gate</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">vss-gate</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">paillier-gate</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">threshold-decrypt</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">frost-threshold</a>
-    </div>
-    Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
-  </footer>
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+    </footer>
+  </div>
 
   <script type="module" src="/src-ts/main.ts"></script>
 </body>

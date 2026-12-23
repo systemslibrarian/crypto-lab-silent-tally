@@ -259,11 +259,11 @@ html[data-theme='light'] .bg-amber-950\/20 {
 
 /* Comfortable tap targets on touch devices without bulking up the mouse UI. */
 @media (pointer: coarse) {
-  main button,
-  main select,
-  main input[type="text"],
-  main input[type="number"],
-  main summary {
+  #exhibit-container button,
+  #exhibit-container select,
+  #exhibit-container input[type="text"],
+  #exhibit-container input[type="number"],
+  #exhibit-container summary {
     min-height: 44px;
   }
 }
@@ -385,25 +385,211 @@ html[data-theme='light'] .svg-danger-label {
 	fill: var(--color-red-700);
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--color-gray-700);
-  border-radius: 12px;
-  background: var(--color-gray-900);
-  color: var(--color-gray-100);
-  overflow-wrap: anywhere;
+/* ---- The page column ----
+   One column holds the whole page below the top bar: hero, Challenge callout, exhibit strip, the
+   exhibits and the Challenge panel in <main>, then Further reading, Related demos and the footer, so
+   all of them share one left and one right edge (64rem, the width the exhibits always had). */
+.page-column {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: calc(64rem + 3rem);
+	margin-inline: auto;
+	padding-inline: 1.5rem;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--color-gray-100); text-decoration: underline; text-underline-offset: 0.12em; }
+@media (max-width: 639px) {
+	.page-column {
+		padding-inline: 1rem;
+	}
+}
+/* A click in the strip, Previous or Next scrolls the exhibit's top to just under the sticky top bar. */
+#exhibit-container {
+	scroll-margin-top: 5rem;
+}
 
-html[data-theme='light'] #further-reading { background: #ffffff; color: #111827; border-color: #d1d5db; }
-html[data-theme='light'] #further-reading a { color: #111827; }
+/* ---- The exhibit strip ----
+   This lab shows one exhibit at a time behind a gate (Exhibit 2 must lock every input before
+   Exhibit 3), so the strip is a row of buttons that obey the same gate as Next, and the cell that
+   is shown carries aria-current. Challenge is a link to the panel below the exhibits.
+   --strip-line is gray-500: 4.2:1 against the page (gray-950), 3.7:1 against a cell (gray-900) and
+   3.2:1 against a hovered cell, measured in the built page. The lines are real borders, not inset shadows: the
+   non-text contrast gate in e2e/nontext.ts judges a control by its fill and its borders, so each
+   cell paints its own top and left line and the list paints the right and bottom edge. */
+.exhibit-strip {
+	--strip-line: var(--color-gray-500);
+	margin: 1.25rem 0;
+}
+.exhibit-strip > ol {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-right: 1px solid var(--strip-line);
+	border-bottom: 1px solid var(--strip-line);
+	border-radius: 8px;
+	overflow: hidden;
+}
+.exhibit-strip > ol > li {
+	display: flex;
+}
+.exhibit-strip-item {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+	min-height: 3.25rem;
+	margin: 0;
+	padding: 0.65rem 0.7rem;
+	border: 0;
+	border-top: 1px solid var(--strip-line);
+	border-left: 1px solid var(--strip-line);
+	border-bottom: 3px solid transparent;
+	border-radius: 0;
+	background: var(--color-gray-900);
+	color: var(--color-gray-100);
+	font: inherit;
+	font-size: 0.8rem;
+	line-height: 1.25;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+.exhibit-strip-num {
+	display: block;
+	margin-bottom: 0.2rem;
+	color: var(--color-gray-400);
+	font-size: 0.68rem;
+	letter-spacing: 0.08em;
+}
+.exhibit-strip-item:hover {
+	background: color-mix(in srgb, var(--color-indigo-300) 8%, var(--color-gray-900));
+}
+.exhibit-strip-item:focus-visible {
+	outline: 2px solid var(--color-indigo-300);
+	outline-offset: -2px;
+}
+.exhibit-strip-item[aria-current='true'] {
+	border-bottom-color: var(--color-indigo-300);
+}
+.exhibit-strip-item[aria-current='true'] .exhibit-strip-num {
+	color: var(--color-indigo-300);
+}
+/* An exhibit behind the Exhibit 2 gate: the same state as a disabled Next button. */
+.exhibit-strip-item:disabled {
+	background: var(--color-gray-900);
+	color: var(--color-gray-500);
+	cursor: not-allowed;
+}
+.exhibit-strip-item:disabled .exhibit-strip-num {
+	color: inherit;
+}
+/* Below 961px a cell of a single row is too narrow for "Reconstruction": four columns, then two. */
+@media (max-width: 960px) {
+	.exhibit-strip > ol {
+		grid-auto-flow: row;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.exhibit-strip > ol > li:last-child {
+		grid-column: span 2;
+	}
+}
+@media (max-width: 760px) {
+	.exhibit-strip > ol {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	/* An odd last cell takes the whole row. */
+	.exhibit-strip > ol > li:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ---- The end of the page: Further reading, Related demos, scripture footer ----
+   The standard rules, with this lab's palette for its variables: surface gray-900, border gray-700
+   (the Challenge panel's), dim text gray-400, accent indigo-300 (the callout's and the panel's).
+   Reading links keep the underlined gray-100 they always had. */
+#further-reading,
+.related-demos,
+.scripture-footer {
+	box-sizing: border-box;
+}
+#further-reading {
+	margin: 2.5rem 0 1.5rem;
+	padding: 1.25rem 1.25rem 1rem;
+	border: 1px solid var(--color-gray-700);
+	border-radius: 10px;
+	background: var(--color-gray-900);
+}
+#further-reading h2,
+.related-demos h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.3rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+#further-reading > p {
+	margin: 0 0 0.85rem;
+	color: var(--color-gray-400);
+	line-height: 1.55;
+}
+#further-reading ul {
+	display: grid;
+	gap: 0.65rem;
+	margin: 0;
+	padding-left: 1.25rem;
+	list-style: disc;
+}
+#further-reading li {
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+#further-reading a {
+	color: var(--color-gray-100);
+	text-decoration: underline;
+	text-underline-offset: 0.12em;
+}
+.related-demos {
+	margin: 0 0 1.5rem;
+}
+.related-demos ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.related-demos a {
+	display: inline-block;
+	padding: 0.4rem 0.75rem;
+	border: 1px solid var(--color-gray-700);
+	border-radius: 999px;
+	color: var(--color-indigo-300);
+	text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible {
+	border-color: var(--color-indigo-300);
+	text-decoration: underline;
+}
+.scripture-footer {
+	margin: 0;
+	padding: 1.25rem 0 2.5rem;
+	border-top: 1px solid var(--color-gray-800);
+	color: var(--color-gray-400);
+	text-align: center;
+}
+.scripture-footer p {
+	margin: 0.35rem 0;
+	line-height: 1.55;
+}
+@media (max-width: 480px) {
+	#further-reading {
+		padding: 1rem 0.9rem 0.85rem;
+	}
+}
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ----
    This lab has no --accent of its own, so the callout and the panel get the
@@ -450,19 +636,12 @@ html[data-theme='light'] #further-reading a { color: #111827; }
 	--student-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--student-display: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	box-sizing: border-box;
-	width: calc(100% - 2rem);
-	max-width: 64rem;
-	margin: 1.5rem auto;
+	margin: 1.5rem 0 0;
 	padding: 1rem 1.1rem;
 	border: 1px solid var(--color-gray-700);
 	border-radius: 12px;
 	/* Clears the sticky Crypto Lab bar when a link scrolls to the panel. */
 	scroll-margin-top: 5rem;
-}
-@media (min-width: 640px) {
-	#challenge {
-		width: calc(100% - 3rem);
-	}
 }
 /* White ink needs the dark button fill, also under the pointer. */
 #challenge .action-btn.primary:hover {

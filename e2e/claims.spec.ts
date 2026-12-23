@@ -124,6 +124,11 @@ test('navigation: the walkthrough is gated on locking every input, and ends at e
   await expect(page.locator('#progress')).toHaveText('Exhibit 1 of 6');
   await expect(page.locator('#btn-prev')).toBeDisabled();
   await expect(page.locator('#btn-next')).toBeEnabled();
+  // The exhibit strip marks the exhibit on screen, and its buttons obey the same gate as Next.
+  const strip = (n: number): Locator => page.locator(`.exhibit-strip [data-strip-exhibit="${n}"]`);
+  await expect(strip(1)).toHaveAttribute('aria-current', 'true');
+  await expect(strip(2)).toBeEnabled();
+  for (let n = 3; n <= 6; n++) await expect(strip(n)).toBeDisabled();
 
   const sharedSkip = page.locator('.cl-skip-link');
   await expect(sharedSkip).toHaveAttribute('href', '#main-content');
@@ -157,10 +162,23 @@ test('navigation: the walkthrough is gated on locking every input, and ends at e
   }
   expect(await textOf(exhibit(page))).toContain('All locked — ready to proceed');
   await expect(page.locator('#btn-next')).toBeEnabled();
+  for (let n = 3; n <= 6; n++) await expect(strip(n)).toBeEnabled();
+  await expect(strip(2)).toHaveAttribute('aria-current', 'true');
 
   // The total stays hidden until exhibit 5 says otherwise.
   expect(await textOf(exhibit(page))).toContain('???');
   expect(await textOf(exhibit(page))).toContain('Revealed only after secure computation in Exhibit 5');
+
+  // Once the gate is open the strip can jump past Exhibit 3, which draws the shares: Exhibit 4
+  // must still show the full matrix (a missing share would also throw, which afterEach catches).
+  await strip(4).click();
+  await expect(page.locator('#progress')).toHaveText('Exhibit 4 of 6');
+  await expect(strip(4)).toHaveAttribute('aria-current', 'true');
+  await expect(strip(2)).not.toHaveAttribute('aria-current');
+  await expect(exhibit(page).locator('table tbody tr')).toHaveCount(N_PARTIES);
+  await strip(2).click();
+  await expect(page.locator('#progress')).toHaveText('Exhibit 2 of 6');
+  await page.locator('#btn-next').focus();
 
   for (let n = 3; n <= 6; n++) {
     await page.keyboard.press('ArrowRight');
