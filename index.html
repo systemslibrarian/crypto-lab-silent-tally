@@ -192,16 +192,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Original construction papers and component specifications for the entries named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>Secret-sharing construction.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. The original Shamir construction underlying the threshold-sharing model.</li>
       <li><strong>Information-theoretic MPC foundation.</strong> Michael Ben-Or, Shafi Goldwasser, Avi Wigderson. Completeness theorems for non-cryptographic fault-tolerant distributed computation. STOC 1988, ACM, pp. 1–10, 1988. <a href="https://doi.org/10.1145/62212.62213" target="_blank" rel="noopener noreferrer">doi:10.1145/62212.62213</a>. Seminal information-theoretic MPC construction and security model for computing on shared values. Read its passive and active settings separately: the lab implements linear secure summation, not the paper’s general multiplication protocol or active-security machinery.</li>
       <li><strong>Unconditionally secure MPC construction.</strong> David Chaum, Claude Crépeau, Ivan Damgård. Multiparty unconditionally secure protocols. STOC 1988, ACM, pp. 11–19, 1988. <a href="https://doi.org/10.1145/62212.62214" target="_blank" rel="noopener noreferrer">doi:10.1145/62212.62214</a>. Independent original construction of unconditionally secure multiparty computation with private authenticated channels and an honest-majority condition. The lab’s three-of-five sharing privacy threshold does not itself provide those active-protocol guarantees.</li>
       <li><strong>Linear sharing and general MPC.</strong> Ronald Cramer, Ivan Damgård, Ueli Maurer. General Secure Multi-party Computation from any Linear Secret-Sharing Scheme. EUROCRYPT 2000, LNCS 1807, pp. 316–334, 2000. <a href="https://doi.org/10.1007/3-540-45539-6_22" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45539-6_22</a>. Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler.</li>
+      <li><strong>Cheating shareholders.</strong> Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987. <a href="https://doi.org/10.1007/3-540-47721-7_20" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_20</a>. On sharing a secret when some of the shareholders cheat, as its title says. This lab assumes semi-honest hospitals: as its README notes, a hospital that sends inconsistent shares can corrupt the tally, and nothing in the protocol shown here would catch it.</li>
+      <li><strong>Verifiable secret sharing.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. An efficient, non-interactive protocol for verifiable secret sharing (VSS), which the paper calls a fundamental tool of cryptography and distributed computing. This lab has no such check: every hospital is trusted to send shares of a single polynomial, the gap that the VSS Gate lab closes.</li>
+      <li><strong>Survey of secure aggregation.</strong> Mohamad Mansouri, Melek Önen, Wafa Ben Jaballah, Mauro Conti. SoK: Secure Aggregation Based on Cryptographic Schemes for Federated Learning. Proceedings on Privacy Enhancing Technologies 2023(1), pp. 140–157, 2023. <a href="https://doi.org/10.56553/popets-2023-0009" target="_blank" rel="noopener noreferrer">doi:10.56553/popets-2023-0009</a>. Defines secure aggregation, computing the sum of data from many sources without disclosing the individual inputs, and sorts the cryptographic solutions into categories, with federated learning as its focus. The five-hospital tally of this lab is a small instance of that problem.</li>
+      <li><strong>Attack on secure aggregation in practice.</strong> Dario Pasquini, Danilo Francati, Giuseppe Ateniese. Eluding Secure Aggregation in Federated Learning via Model Inconsistency. ACM CCS 2022, pp. 2429–2443, 2022. <a href="https://doi.org/10.1145/3548606.3560557" target="_blank" rel="noopener noreferrer">doi:10.1145/3548606.3560557</a>. Two attacks in which a malicious federated-learning server infers information about individual users’ private training data although secure aggregation is in place, by exploiting its incorrect use and missing parameter validation. Read it with Exhibits 1 and 5: a secure sum hides the inputs only as far as the designated result and the protocol around it allow.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">Shamir Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">VSS Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">Paillier Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">Threshold Decrypt</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; opacity: 0.7; margin-top: 2rem;">
     <div style="margin-bottom: 0.5rem;">Related demos:

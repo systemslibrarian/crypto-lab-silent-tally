@@ -30,5 +30,37 @@
     "catalogId": "EP2000-0037",
     "checkedUtc": "2026-12-22",
     "note": "Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler."
+  },
+  {
+    "label": "Cheating shareholders",
+    "citation": "Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987.",
+    "doi": "10.1007/3-540-47721-7_20",
+    "catalogId": "CL14688",
+    "checkedUtc": "2026-12-23",
+    "note": "On sharing a secret when some of the shareholders cheat, as its title says. This lab assumes semi-honest hospitals: as its README notes, a hospital that sends inconsistent shares can corrupt the tally, and nothing in the protocol shown here would catch it."
+  },
+  {
+    "label": "Verifiable secret sharing",
+    "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438.",
+    "doi": "10.1109/SFCS.1987.4",
+    "catalogId": "CL18417",
+    "checkedUtc": "2026-12-23",
+    "note": "An efficient, non-interactive protocol for verifiable secret sharing (VSS), which the paper calls a fundamental tool of cryptography and distributed computing. This lab has no such check: every hospital is trusted to send shares of a single polynomial, the gap that the VSS Gate lab closes."
+  },
+  {
+    "label": "Survey of secure aggregation",
+    "citation": "Mohamad Mansouri, Melek Önen, Wafa Ben Jaballah, Mauro Conti. SoK: Secure Aggregation Based on Cryptographic Schemes for Federated Learning. Proceedings on Privacy Enhancing Technologies 2023(1), pp. 140–157, 2023.",
+    "doi": "10.56553/popets-2023-0009",
+    "catalogId": "CL12446",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines secure aggregation, computing the sum of data from many sources without disclosing the individual inputs, and sorts the cryptographic solutions into categories, with federated learning as its focus. The five-hospital tally of this lab is a small instance of that problem."
+  },
+  {
+    "label": "Attack on secure aggregation in practice",
+    "citation": "Dario Pasquini, Danilo Francati, Giuseppe Ateniese. Eluding Secure Aggregation in Federated Learning via Model Inconsistency. ACM CCS 2022, pp. 2429–2443, 2022.",
+    "doi": "10.1145/3548606.3560557",
+    "catalogId": "CL11132",
+    "checkedUtc": "2026-12-23",
+    "note": "Two attacks in which a malicious federated-learning server infers information about individual users’ private training data although secure aggregation is in place, by exploiting its incorrect use and missing parameter validation. Read it with Exhibits 1 and 5: a secure sum hides the inputs only as far as the designated result and the protocol around it allow."
   }
 ]

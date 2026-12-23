@@ -105,14 +105,6 @@ out-of-range enrollments that cannot be locked, the gated Next button, the sub-t
 reconstruction, and the coalition cap that keeps the victim outside. Uncaught page
 exceptions fail the run.
 
-## Related Demos
-
-- [crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) — Shamir Secret Sharing and Lagrange interpolation over GF(p), the sharing scheme at the heart of this demo.
-- [crypto-lab-vss-gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) — Feldman/Pedersen verifiable secret sharing, which catches the cheating shares silent-tally cannot.
-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — Paillier additive homomorphic encryption for private aggregation and voting.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — $t$-of-$n$ threshold ElGamal decryption with NIZK proofs.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — FROST threshold Ed25519 signing built on verifiable secret sharing.
-
 ## How the Protocol Works
 
 Each hospital $i$ holds a secret $s_i$, samples $a_{i,1}$ and $a_{i,2}$
@@ -302,11 +294,29 @@ and actual public application separately. Failed requests retain their nonzero s
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Secret-sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original Shamir construction underlying the threshold-sharing model.
 - **Information-theoretic MPC foundation.** Michael Ben-Or, Shafi Goldwasser, Avi Wigderson. Completeness theorems for non-cryptographic fault-tolerant distributed computation. STOC 1988, ACM, pp. 1–10, 1988. [doi:10.1145/62212.62213](https://doi.org/10.1145/62212.62213). Seminal information-theoretic MPC construction and security model for computing on shared values. Read its passive and active settings separately: the lab implements linear secure summation, not the paper’s general multiplication protocol or active-security machinery.
 - **Unconditionally secure MPC construction.** David Chaum, Claude Crépeau, Ivan Damgård. Multiparty unconditionally secure protocols. STOC 1988, ACM, pp. 11–19, 1988. [doi:10.1145/62212.62214](https://doi.org/10.1145/62212.62214). Independent original construction of unconditionally secure multiparty computation with private authenticated channels and an honest-majority condition. The lab’s three-of-five sharing privacy threshold does not itself provide those active-protocol guarantees.
 - **Linear sharing and general MPC.** Ronald Cramer, Ivan Damgård, Ueli Maurer. General Secure Multi-party Computation from any Linear Secret-Sharing Scheme. EUROCRYPT 2000, LNCS 1807, pp. 316–334, 2000. [doi:10.1007/3-540-45539-6_22](https://doi.org/10.1007/3-540-45539-6_22). Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler.
+- **Cheating shareholders.** Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987. [doi:10.1007/3-540-47721-7_20](https://doi.org/10.1007/3-540-47721-7_20). On sharing a secret when some of the shareholders cheat, as its title says. This lab assumes semi-honest hospitals: as its README notes, a hospital that sends inconsistent shares can corrupt the tally, and nothing in the protocol shown here would catch it.
+- **Verifiable secret sharing.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). An efficient, non-interactive protocol for verifiable secret sharing (VSS), which the paper calls a fundamental tool of cryptography and distributed computing. This lab has no such check: every hospital is trusted to send shares of a single polynomial, the gap that the VSS Gate lab closes.
+- **Survey of secure aggregation.** Mohamad Mansouri, Melek Önen, Wafa Ben Jaballah, Mauro Conti. SoK: Secure Aggregation Based on Cryptographic Schemes for Federated Learning. Proceedings on Privacy Enhancing Technologies 2023(1), pp. 140–157, 2023. [doi:10.56553/popets-2023-0009](https://doi.org/10.56553/popets-2023-0009). Defines secure aggregation, computing the sum of data from many sources without disclosing the individual inputs, and sorts the cryptographic solutions into categories, with federated learning as its focus. The five-hospital tally of this lab is a small instance of that problem.
+- **Attack on secure aggregation in practice.** Dario Pasquini, Danilo Francati, Giuseppe Ateniese. Eluding Secure Aggregation in Federated Learning via Model Inconsistency. ACM CCS 2022, pp. 2429–2443, 2022. [doi:10.1145/3548606.3560557](https://doi.org/10.1145/3548606.3560557). Two attacks in which a malicious federated-learning server infers information about individual users’ private training data although secure aggregation is in place, by exploiting its incorrect use and missing parameter validation. Read it with Exhibits 1 and 5: a secure sum hides the inputs only as far as the designated result and the protocol around it allow.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and this list share `src/reading.json`, and the Related demos below come from `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
+- [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/)
+- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+
+<!-- END GENERATED RELATED DEMOS -->

@@ -85,6 +85,78 @@
       "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-45539-6_22",
       "catalogRowAtCheck": 10497,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
+    },
+    {
+      "doi": "10.1007/3-540-47721-7_20",
+      "title": "How to Share a Secret with Cheaters",
+      "authors": [
+        "Martin Tompa",
+        "Heather Woll"
+      ],
+      "year": 1987,
+      "venue": "Advances in Cryptology — CRYPTO ’86",
+      "publisher": "Springer",
+      "pages": "261–265",
+      "catalogId": "CL14688",
+      "editionNote": "OpenAlex dates the Springer eBook record 2007; the CRYPTO ’86 proceedings (LNCS 263) appeared in 1987. OpenAlex has no abstract for this paper, so the note keeps to its title and to the lab README.",
+      "citation": "Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
+      "catalogIdentityStatus": "Title matched to the Master Catalog row and to OpenAlex on 2026-12-23; first author and year checked on OpenAlex. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
+    },
+    {
+      "doi": "10.1109/SFCS.1987.4",
+      "title": "A practical scheme for non-interactive verifiable secret sharing",
+      "authors": [
+        "Paul Feldman"
+      ],
+      "year": 1987,
+      "venue": "28th Annual Symposium on Foundations of Computer Science (FOCS 1987)",
+      "publisher": "IEEE",
+      "pages": "427–438",
+      "catalogId": "CL18417",
+      "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SFCS.1987.4",
+      "catalogIdentityStatus": "Title matched to the Master Catalog row and to OpenAlex on 2026-12-23; first author and year checked on OpenAlex. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
+    },
+    {
+      "doi": "10.56553/popets-2023-0009",
+      "title": "SoK: Secure Aggregation Based on Cryptographic Schemes for Federated Learning",
+      "authors": [
+        "Mohamad Mansouri",
+        "Melek Önen",
+        "Wafa Ben Jaballah",
+        "Mauro Conti"
+      ],
+      "year": 2023,
+      "venue": "Proceedings on Privacy Enhancing Technologies",
+      "volume": "2023",
+      "issue": "1",
+      "pages": "140–157",
+      "catalogId": "CL12446",
+      "citation": "Mohamad Mansouri, Melek Önen, Wafa Ben Jaballah, Mauro Conti. SoK: Secure Aggregation Based on Cryptographic Schemes for Federated Learning. Proceedings on Privacy Enhancing Technologies 2023(1), pp. 140–157, 2023.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.56553/popets-2023-0009",
+      "catalogIdentityStatus": "Title matched to the Master Catalog row and to OpenAlex on 2026-12-23; first author and year checked on OpenAlex. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
+    },
+    {
+      "doi": "10.1145/3548606.3560557",
+      "title": "Eluding Secure Aggregation in Federated Learning via Model Inconsistency",
+      "authors": [
+        "Dario Pasquini",
+        "Danilo Francati",
+        "Giuseppe Ateniese"
+      ],
+      "year": 2022,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2022)",
+      "publisher": "ACM",
+      "pages": "2429–2443",
+      "catalogId": "CL11132",
+      "citation": "Dario Pasquini, Danilo Francati, Giuseppe Ateniese. Eluding Secure Aggregation in Federated Learning via Model Inconsistency. ACM CCS 2022, pp. 2429–2443, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3548606.3560557",
+      "catalogIdentityStatus": "Title matched to the Master Catalog row and to OpenAlex on 2026-12-23; first author and year checked on OpenAlex. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted."
     }
   ],
   "catalogSelection": {
