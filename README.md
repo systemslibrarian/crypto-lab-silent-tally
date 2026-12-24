@@ -244,7 +244,7 @@ Building the WASM core needs the Rust toolchain and `wasm-pack`
 ```bash
 npm run wasm                       # build the Rust core into pkg/; the build and the unit tests need it
 npx tsc --noEmit                   # TypeScript typecheck
-npm test                           # Python kit: 10 tests; Vitest: 29 tests in 3 files; publish request: 3 tests
+npm test                           # Python kit: 17 tests; Vitest: 29 tests in 3 files; publish request: 3 tests
 cargo test                         # Rust core: 20 tests
 npm run test:e2e                   # Playwright: 30 tests in 3 files (claims, WCAG gate, Challenge)
 npm run test:challenge-mutations   # 51 deliberate mistakes in the Challenge game, all must be caught
